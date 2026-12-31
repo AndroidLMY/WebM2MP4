@@ -1,9 +1,22 @@
 name: macOS CI
 
 "on":
+  # THIRD_PARTY.md 会随应用打包，保留对它的构建检查。
   push:
     branches: [main]
+    paths-ignore:
+      - 'README*.md'
+      - 'CONTRIBUTING.md'
+      - 'QuickAction/README.md'
+      - 'docs/**'
+      - '.github/**/*.md'
   pull_request:
+    paths-ignore:
+      - 'README*.md'
+      - 'CONTRIBUTING.md'
+      - 'QuickAction/README.md'
+      - 'docs/**'
+      - '.github/**/*.md'
   workflow_dispatch:
 
 permissions:

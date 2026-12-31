@@ -14,7 +14,8 @@ done
 [[ -s "$finder/Resources/MenuIcon.png" && -s "$main/Resources/AppIcon.icns" && -s "$main/Resources/Licenses/THIRD_PARTY.md" ]]
 for tool in "$main/Helpers/ffmpeg" "$main/Helpers/ffprobe"; do
     [[ -x "$tool" && ! -L "$tool" ]]
-    lipo -verify_arch "$(uname -m)" "$tool"
+    # Xcode 16 的 lipo 会把 -verify_arch 后的所有参数都解析成架构名。
+    lipo "$tool" -verify_arch "$(uname -m)"
     # 内置工具仅可链接 macOS 系统库。
     otool -L "$tool" | awk 'NR>1 && $1 !~ /^\/(usr\/lib|System\/Library)\// { print "外部依赖", $1; failed=1 } END {exit failed}'
     "$tool" -version | grep -F -- '--disable-network' >/dev/null
