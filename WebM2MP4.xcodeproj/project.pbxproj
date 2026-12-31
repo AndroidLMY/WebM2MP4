@@ -1,0 +1,111 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+		/* 工程和构建目标。外部构建只调用 Makefile，不维护第二套编译及签名配置。 */
+		A10000000000000000000001 = {
+			isa = PBXProject;
+			buildConfigurationList = A20000000000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (en, "zh-Hans");
+			mainGroup = B10000000000000000000001;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A10000000000000000000002);
+		};
+		A10000000000000000000002 = {
+			isa = PBXLegacyTarget;
+			buildArgumentsString = app;
+			buildConfigurationList = A20000000000000000000002;
+			buildPhases = ();
+			buildToolPath = /usr/bin/make;
+			buildWorkingDirectory = "$(SRCROOT)";
+			dependencies = ();
+			name = WebM2MP4;
+			passBuildSettingsInEnvironment = 0;
+			productName = WebM2MP4;
+		};
+
+		/* 工程配置只指定目标平台。构建参数由项目脚本统一提供。 */
+		A20000000000000000000001 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A30000000000000000000001, A30000000000000000000002);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A20000000000000000000002 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A30000000000000000000003, A30000000000000000000004);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A30000000000000000000001 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = macosx;}; name = Debug; };
+		A30000000000000000000002 = {isa = XCBuildConfiguration; buildSettings = {SDKROOT = macosx;}; name = Release; };
+		A30000000000000000000003 = {isa = XCBuildConfiguration; buildSettings = {}; name = Debug; };
+		A30000000000000000000004 = {isa = XCBuildConfiguration; buildSettings = {}; name = Release; };
+
+		/* 主应用、访达扩展与配套文件。路径均相对所在分组。 */
+		B10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000001,
+				C10000000000000000000002,
+				B10000000000000000000002,
+				C10000000000000000000003,
+				C10000000000000000000004,
+				C10000000000000000000005,
+				C10000000000000000000006,
+				C10000000000000000000007,
+				C10000000000000000000008,
+				C10000000000000000000009,
+				C1000000000000000000000A,
+			);
+			sourceTree = "<group>";
+		};
+		B10000000000000000000002 = {
+			isa = PBXGroup;
+			children = (B10000000000000000000003, B10000000000000000000004);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				D10000000000000000000001,
+				D10000000000000000000002,
+				D10000000000000000000003,
+				D10000000000000000000004,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B10000000000000000000004 = {
+			isa = PBXGroup;
+			children = (D10000000000000000000005);
+			path = Finder;
+			sourceTree = "<group>";
+		};
+
+		C10000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		C10000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
+		C10000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources; sourceTree = "<group>"; };
+		C10000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = folder; path = Config; sourceTree = "<group>"; };
+		C10000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = folder; path = Artwork; sourceTree = "<group>"; };
+		C10000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = folder; path = QuickAction; sourceTree = "<group>"; };
+		C10000000000000000000007 = {isa = PBXFileReference; lastKnownFileType = folder; path = scripts; sourceTree = "<group>"; };
+		C10000000000000000000008 = {isa = PBXFileReference; lastKnownFileType = folder; path = Tests; sourceTree = "<group>"; };
+		C10000000000000000000009 = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY.md; sourceTree = "<group>"; };
+		C1000000000000000000000A = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		D10000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		D10000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		D10000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
+		D10000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Converter.swift; sourceTree = "<group>"; };
+		D10000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WebMFinder.m; sourceTree = "<group>"; };
+	};
+	rootObject = A10000000000000000000001;
+}

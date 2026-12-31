@@ -1,0 +1,19 @@
+# 编译、缓存与本地发布包
+/.build/
+/dist/
+/DerivedData/
+*.xcuserstate
+*.xcodeproj/project.xcworkspace/
+/SOURCE_FILES.txt
+xcuserdata/
+.DS_Store
+*.log
+*.p12
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+# 默认忽略本地视频，测试样片单独保留。
+*.mp4
+*.webm
+!Tests/Fixtures/*.webm

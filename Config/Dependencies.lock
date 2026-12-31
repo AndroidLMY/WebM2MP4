@@ -1,0 +1,7 @@
+# SHA-256  文件名  上游地址
+8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac  ffmpeg-8.1.4.tar.xz  https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz
+6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224  x264-b35605a.tar.bz2  https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2
+e099f53253f6c247580c554d53a13f1040638f2066edc3c740e4c2f15174ce22  dav1d-1.5.3.tar.bz2  https://code.videolan.org/videolan/dav1d/-/archive/1.5.3/dav1d-1.5.3.tar.bz2
+cd05c9589b9f86ecf044c10a2269822bc9eb001eced2582cfffd658b0a50c243  pkgconf-2.5.1.tar.xz  https://distfiles.ariadne.space/pkgconf/pkgconf-2.5.1.tar.xz
+15ab2cca08271bc055bc33a4929b7c58f15ad67df4c1fa65dc223e822b882bef  meson-1.8.5-py3-none-any.whl  https://files.pythonhosted.org/packages/22/a3/9b9ca250146b2eace017d7931cabb44a65c04b79f6f046d74e9c94bd5da3/meson-1.8.5-py3-none-any.whl
+fa2a8bfc62e31b08f83127d1613d10821775a0eb334197154c4d6067b7068ff1  ninja-1.13.0-py3-none-macosx_10_9_universal2.whl  https://files.pythonhosted.org/packages/3c/74/d02409ed2aa865e051b7edda22ad416a39d81a84980f544f8de717cab133/ninja-1.13.0-py3-none-macosx_10_9_universal2.whl
