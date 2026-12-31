@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="#installation">Installation</a> · <a href="#finder-integration">Finder integration</a> · <a href="#orientation-changes">Orientation changes</a> · <a href="README.md">简体中文</a>
+  <a href="https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0"><strong>Download v1.2.0 for Apple silicon</strong></a> · <a href="#installation">Installation</a> · <a href="#finder-integration">Finder integration</a> · <a href="#orientation-changes">Orientation changes</a> · <a href="README.md">简体中文</a>
 </p>
 
 <p align="center">
@@ -36,6 +36,12 @@
 ## Installation
 
 Requires macOS 13 or later. Tested on Apple silicon. Intel builds have not been verified on hardware. The interface is available in English and Simplified Chinese.
+
+### Download the app
+
+[Download the Apple silicon ZIP](https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.2.0/WebM2MP4-1.2.0-macOS-arm64.zip) · [Release notes, full source and checksums](https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0)
+
+Unzip the archive and move the app into Applications. The prebuilt app is for Apple silicon only. It uses an ad hoc signature and has not been notarized by Apple. If macOS blocks the download from opening, you can build locally with the steps below.
 
 ### Build from source
 

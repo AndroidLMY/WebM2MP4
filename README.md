@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="#安装">安装</a> · <a href="#访达右键转换">访达右键转换</a> · <a href="#横竖屏自适应">横竖屏自适应</a> · <a href="README.en.md">English</a>
+  <a href="https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0"><strong>下载 v1.2.0 · Apple 芯片版</strong></a> · <a href="#安装">安装</a> · <a href="#访达右键转换">访达右键转换</a> · <a href="#横竖屏自适应">横竖屏自适应</a> · <a href="README.en.md">English</a>
 </p>
 
 <p align="center">
@@ -36,6 +36,12 @@
 ## 安装
 
 支持 macOS 13 及以上版本，已在 Apple 芯片 Mac 上验证。Intel 构建尚未经过实机测试。应用提供简体中文和英文界面。
+
+### 下载应用
+
+[下载 Apple 芯片版 ZIP](https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.2.0/WebM2MP4-1.2.0-macOS-arm64.zip) · [版本说明、完整源码和校验文件](https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0)
+
+解压后将“WebM 转 MP4.app”移入“应用程序”文件夹。预编译包仅适用于 Apple 芯片 Mac，使用临时签名，尚未经过 Apple 公证。如果 macOS 阻止打开下载的应用，可以按下方步骤在本机编译。
 
 ### 从源码安装
 
