@@ -90,6 +90,56 @@ func checkCanvasModes() throws {
     print("✓ 自动与固定画布、像素宽高比和旋转元数据")
 }
 
+func checkFinderJobs(in directory: URL) throws {
+    let videos = ["changes.webm", "portrait.webm"].map { directory.appendingPathComponent($0) }
+    let queue: [String: Any] = ["paths": videos.map(\.path), "issued": 100.0]
+    try check(FinderJob(host: "queue", payload: queue, now: 101) == .convert(videos), "转换任务丢失或顺序改变")
+    var text: [String: Any] = ["paths": [videos[0].path], "issued": 100.0, "isItem": true]
+    try check(FinderJob(host: "new-txt", payload: text, now: 189) == .newText(target: videos[0], isItem: true),
+              "无法识别文件上的新建 TXT 请求")
+    text["paths"] = [directory.path]
+    text["isItem"] = false
+    try check(FinderJob(host: "new-txt", payload: text, now: 101) == .newText(target: directory, isItem: false),
+              "无法识别空白处的新建 TXT 请求")
+    try check(FinderJob(host: "new-txt", payload: text, now: 190) == nil &&
+              FinderJob(host: "queue", payload: text, now: 101) == nil &&
+              FinderJob(host: "unknown", payload: text, now: 101) == nil, "接受了过期或类型错误的任务")
+    for paths in [[], ["relative"], videos.map(\.path)] {
+        text["paths"] = paths
+        try check(FinderJob(host: "new-txt", payload: text, now: 101) == nil, "接受了无效的 TXT 目标路径")
+    }
+    text["paths"] = [directory.path]
+    text["isItem"] = nil
+    try check(FinderJob(host: "new-txt", payload: text, now: 101) == nil, "缺少右键位置时仍接受了任务")
+    print("✓ 访达任务分流、过期和路径校验")
+}
+
+func checkTextCreation(in directory: URL) throws {
+    let files = FileManager.default
+    let folder = directory.appendingPathComponent("新建 TXT", isDirectory: true)
+    let package = folder.appendingPathComponent("示例.app", isDirectory: true)
+    try files.createDirectory(at: package, withIntermediateDirectories: true)
+    let base = tr("未命名")
+    let first = try createTextFile(at: folder, isItem: false)
+    try check(first.path == folder.appendingPathComponent("\(base).txt").path &&
+              (try Data(contentsOf: first)).isEmpty, "空白处没有生成空 TXT")
+    let original = Data("保留原文".utf8)
+    try original.write(to: first)
+    let targets = [(folder, 2), (first, 3), (package, 4)]
+    for (target, number) in targets {
+        let url = try createTextFile(at: target, isItem: true)
+        try check(url.path == folder.appendingPathComponent("\(base) (\(number)).txt").path &&
+                  (try Data(contentsOf: url)).isEmpty, "在 \(target.lastPathComponent) 上新建 TXT 的位置或编号错误")
+    }
+    // 悬空链接也占用名称，不能沿链接在其他位置创建文件。
+    let missing = directory.appendingPathComponent("链接目标.txt")
+    try files.createSymbolicLink(at: folder.appendingPathComponent("\(base) (5).txt"), withDestinationURL: missing)
+    let next = try createTextFile(at: folder, isItem: false)
+    try check(next.lastPathComponent == "\(base) (6).txt" && !files.fileExists(atPath: missing.path), "未跳过悬空链接")
+    try check(try Data(contentsOf: first) == original, "覆盖了同名 TXT")
+    print("✓ 空白处、文件夹、文件和应用包上的新建 TXT 及同名保护")
+}
+
 func runTests(in directory: URL) throws {
     let files = FileManager.default
     func file(_ name: String) -> URL { directory.appendingPathComponent(name) }
@@ -162,6 +212,8 @@ do {
         }
         print("✓ 缺少内置转码工具时停止，不回退到本机 FFmpeg")
     } else {
+        try checkFinderJobs(in: directory)
+        try checkTextCreation(in: directory)
         try checkCanvasModes()
         try runTests(in: directory)
     }

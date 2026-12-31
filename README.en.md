@@ -5,8 +5,8 @@
 <h1 align="center">WebM to MP4</h1>
 
 <p align="center">
-  Select WebM files in Finder, right-click and choose <strong>Convert to MP4</strong>.<br>
-  Keep the original proportions, even when the screen rotates halfway through a recording.
+  Right-click in Finder to <strong>Copy Path</strong>, create a <strong>New TXT File</strong> or <strong>Convert to MP4</strong>.<br>
+  WebM recordings keep their original proportions even when the screen rotates.
 </p>
 
 <p align="center">
@@ -15,54 +15,52 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0"><strong>Download v1.2.0 for Apple silicon</strong></a> · <a href="#installation">Install and open</a> · <a href="#finder-integration">Enable the Finder menu</a> · <a href="#orientation-changes">Orientation changes</a> · <a href="README.md">简体中文</a>
+  <a href="https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.3.0/WebM2MP4-1.3.0-macOS-arm64.zip"><strong>Download v1.3.0 for Apple silicon</strong></a> · <a href="#installation">Install and open</a> · <a href="#finder-integration">Enable the Finder menu</a> · <a href="#orientation-changes">Orientation changes</a> · <a href="README.md">简体中文</a>
 </p>
 
 <p align="center">
-  <img src="docs/images/finder-menu-en.png" width="840" alt="Finder menu illustration showing two selected WebM files and the Convert to MP4 command">
-  <br>
-  <sub>Illustration of the top-level Finder menu. The order varies with macOS and other extensions.</sub>
+  <a href="#convert-one-or-more-webm-files"><img src="Resources/Finder/MenuIcon.png" width="24" align="middle" alt=""> Convert to MP4</a>
+  &nbsp;&nbsp; <a href="#copy-paths-and-create-txt-files"><img src="Resources/Finder/CopyPath.png" width="24" align="middle" alt=""> Copy Path</a>
+  &nbsp;&nbsp; <a href="#copy-paths-and-create-txt-files"><img src="Resources/Finder/NewText.png" width="24" align="middle" alt=""> New TXT File</a>
 </p>
 
 ## Features
 
+- **Copy Path.** Copy the full path of the current folder or a selection of files and folders, one path per line.
+- **New TXT File.** Create a blank text file in Finder and press Return to rename it. [See where the file goes](#copy-paths-and-create-txt-files).
 - **Convert from Finder or drag and drop.** Select one file or a batch, track progress and cancel or retry individual conversions.
-- **Preserve proportions.** Fit orientation changes into a fixed canvas, with automatic, landscape, portrait and square options.
+- **Preserve proportions.** Fit [orientation changes](#orientation-changes) into a fixed canvas, with automatic, landscape, portrait and square options.
 - **Work offline and keep your originals.** Each WebM becomes a separate MP4. Existing files stay intact and name conflicts are numbered automatically.
 
 ## Installation
 
 ### Download and open the app
 
-1. **Check your Mac.** Choose Apple menu → About This Mac. The v1.2.0 ZIP requires Apple silicon (an M-series chip) and macOS 13 or later. No prebuilt Intel version is available.
-2. **[Download the app ZIP](https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.2.0/WebM2MP4-1.2.0-macOS-arm64.zip).** On the [release page](https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0), expand **Assets** and choose `WebM2MP4-1.2.0-macOS-arm64.zip` (about 7.7 MB). The **Source code** links are for developers.
+1. **Check your Mac.** Choose Apple menu → About This Mac. The v1.3.0 ZIP requires Apple silicon (an M-series chip) and macOS 13 or later. No prebuilt Intel version is available.
+2. **[Download the app ZIP](https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.3.0/WebM2MP4-1.3.0-macOS-arm64.zip).** On the [v1.3.0 release page](https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.3.0), expand **Assets** and choose `WebM2MP4-1.3.0-macOS-arm64.zip`.
 3. **Install.** In Finder, open Downloads and double-click the ZIP unless your browser already extracted it. Drag **WebM to MP4** (`WebM 转 MP4.app`) into **Applications** in the Finder sidebar.
 4. **Open it once.** Double-click the app in Applications. If macOS asks about an app downloaded from the internet, verify its origin before clicking **Open**. Look for the **Drop WebM Files Here** window.
 
-The app includes FFmpeg and ffprobe. Conversion runs offline on your Mac without Homebrew. You can now [enable the Finder command](#finder-integration) or [drop files onto the app](#drag-and-drop).
+The app includes FFmpeg and ffprobe. Conversion runs offline on your Mac without Homebrew. You can now [enable the Finder commands](#finder-integration) or [drop files onto the app](#drag-and-drop).
 
 ### If macOS cannot verify the developer
 
-The v1.2.0 app uses an ad hoc signature and has not been notarized by Apple. **Only proceed if you trust the source and have verified that the file is intact.** Stop if macOS reports damage, malware or a threat to your computer.
+The v1.3.0 app uses an ad hoc signature and has not been notarized by Apple. **Only proceed if you trust the source and have verified that the file is intact.** Stop if macOS reports damage, malware or a threat to your computer.
 
 1. Try opening the app from Applications. If macOS cannot verify the developer or check the app, dismiss the warning with **Done** or **OK**.
 2. Open **System Settings → Privacy & Security**. Scroll to **Security** and find the message for **WebM to MP4**. Click **Open Anyway**.
 3. Authenticate when prompted and confirm **Open**. If the button is missing, try opening the app again and immediately return to Settings, or [build from source](#build-from-source). See [Apple’s guide to opening apps safely](https://support.apple.com/en-us/102445).
 
 <details>
-<summary>Optional · Check the v1.2.0 download</summary>
+<summary>Optional · Check the v1.3.0 download</summary>
 
 Keep the original ZIP and run the following in Terminal. Adjust the path if your browser saved it elsewhere.
 
 ```sh
-shasum -a 256 "$HOME/Downloads/WebM2MP4-1.2.0-macOS-arm64.zip"
+shasum -a 256 "$HOME/Downloads/WebM2MP4-1.3.0-macOS-arm64.zip"
 ```
 
-Compare the first field with the SHA-256 below. A match confirms that the download matches the release file. If it differs, do not open the app.
-
-```text
-5654fbb09b80a93794625be2bf444d1f967c5a2803daea3132adf3ae60ccc095
-```
+Compare the first field with the checksum for `WebM2MP4-1.3.0-macOS-arm64.zip` in the release’s [SHA256SUMS](https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.3.0/SHA256SUMS). If the values differ, do not open the app.
 
 </details>
 
@@ -77,7 +75,26 @@ Open the installed app once, then follow the path for your version of macOS. You
 | [Tahoe 26](https://support.apple.com/guide/mac-help/change-login-items-extensions-settings-mtusr003/26/mac/26) / [Sequoia 15](https://support.apple.com/guide/mac-help/change-login-items-extensions-settings-mtusr003/15.0/mac/15.0) | Go to **General → Login Items & Extensions**. Scroll to **Extensions**, click ⓘ beside **Finder**, enable **WebM to MP4** and click **Done**. If grouped by app, click ⓘ beside the app and select **Finder**. |
 | [Sonoma 14](https://support.apple.com/guide/mac-help/change-extensions-settings-mchl8baf92fe/14.0/mac/14.0) / [Ventura 13](https://support.apple.com/guide/mac-help/change-extensions-settings-mchl8baf92fe/13.0/mac/13.0) | Go to **Privacy & Security → Extensions → Finder Extensions** and select **WebM to MP4**. |
 
-### Right-click one file or a batch
+### Copy paths and create TXT files
+
+**No WebM file is needed.** Right-click in Finder to use either command without opening the conversion window. **Copy Path** puts full paths on the clipboard as plain text.
+
+| Right-click in Finder | <img src="Resources/Finder/CopyPath.png" width="20" height="20" alt=""> Copy Path | <img src="Resources/Finder/NewText.png" width="20" height="20" alt=""> New TXT File |
+| --- | --- | --- |
+| Empty space | Current folder’s path | In the current folder |
+| One file | File’s path | Beside the file |
+| One regular folder | Folder’s path | Inside that folder |
+| Multiple files or folders | One path per item, one per line | One file in the current folder |
+
+**New TXT File** creates an empty `Untitled.txt`. If the name is taken, the app tries `Untitled (2).txt`, `Untitled (3).txt` and so on, preserving existing files. Finder selects the new file. Press **Return** to rename it. You need write access to the destination folder.
+
+### Convert one or more WebM files
+
+<p align="center">
+  <img src="docs/images/finder-menu-en.png" width="840" alt="Finder menu illustration showing two selected WebM files and the Convert to MP4 command">
+  <br>
+  <sub>This illustration highlights Convert to MP4. Menu order varies with macOS and other extensions.</sub>
+</p>
 
 1. In Finder, select a `.webm` file or hold ⌘ while clicking several WebM files.
 2. Right-click or Control-click a selected file. Choose **Convert to MP4** next to the app icon in the **top-level menu**. You can leave Quick Actions and Services closed.
@@ -85,11 +102,11 @@ Open the installed app once, then follow the path for your version of macOS. You
 
 To use a specific canvas or destination, set it while the queue is idle before returning to Finder. If macOS prompts for folder access, grant access only to the folders required for the conversion.
 
-### If the command is missing
+### If a command is missing
 
-- **Try a single local WebM.** Right-click the file itself. The command is hidden for empty space, folders and selections containing any other file type.
-- **Check the extension and app location.** If you have copies in both Downloads and Applications, quit the app, reopen the copy in Applications and check the Finder extension again.
-- **Reopen the Finder window.** If necessary, toggle the extension off and on. You can still drag files to the app or install the [optional Quick Action](QuickAction/README.md), which appears under Quick Actions or Services.
+- **Check for older copies.** If you see **Convert to MP4** but the two new commands are missing, check Downloads and Applications for older copies. Quit the app and open v1.3.0 from Applications.
+- **Refresh the extension.** Turn the [Finder extension](#enable-the-extension-once) off and back on, then reopen the Finder window.
+- **For Convert to MP4, try a single local WebM.** The command appears only when every selected item is a WebM file. You can also drag files to the app or install the [optional Quick Action](QuickAction/README.md) for conversion.
 
 ## Drag and drop
 
@@ -129,7 +146,9 @@ Conversion re-encodes the video, so output size varies with content. The origina
 
 ## Build from source
 
-With Xcode installed, run the following commands in Terminal.
+For an **offline build of v1.3.0**, download [WebM2MP4-1.3.0-source.tar.gz](https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.3.0/WebM2MP4-1.3.0-source.tar.gz), which includes the pinned dependencies. With Xcode installed, extract the archive, open the extracted folder in Terminal and run `OFFLINE=1 make test`, then `OFFLINE=1 make install`.
+
+To build the latest source from GitHub, run the following commands in Terminal with Xcode installed.
 
 ```sh
 git clone https://github.com/AndroidLMY/WebM2MP4.git
@@ -145,7 +164,7 @@ You can also open [WebM2MP4.xcodeproj](WebM2MP4.xcodeproj), select the WebM2MP4 
 
 ## Development and feedback
 
-`make test` checks encoded output, frame boundaries during rotation, filename collisions and cancellation cleanup. `make release` creates an app ZIP, the corresponding source archive and checksums. See the [contribution guide](CONTRIBUTING.md) and [release guide](docs/RELEASING.md).
+`make test` checks Finder menu commands, path formatting, TXT file creation, encoded output, frame boundaries during rotation, filename collisions and cancellation cleanup. `make release` creates an app ZIP, the corresponding source archive and checksums. See the [contribution guide](CONTRIBUTING.md) and [release guide](docs/RELEASING.md).
 
 When [reporting an issue](https://github.com/AndroidLMY/WebM2MP4/issues/new/choose), include your macOS version, chip, canvas setting and the timestamp where the problem occurs. Please keep private recordings off GitHub.
 

@@ -1,5 +1,5 @@
 "CFBundleName" = "WebM to MP4";
 "CFBundleDisplayName" = "WebM to MP4";
-"NSDownloadsFolderUsageDescription" = "Read the WebM files you select and save each MP4 next to its original.";
-"NSDesktopFolderUsageDescription" = "Read the WebM files you select and save the converted MP4 files on your Desktop.";
-"NSDocumentsFolderUsageDescription" = "Read the WebM files you select and save the converted MP4 files in your chosen folder.";
+"NSDownloadsFolderUsageDescription" = "Read selected WebM files, save MP4 files, or create a TXT file in Downloads when you choose New TXT File in Finder.";
+"NSDesktopFolderUsageDescription" = "Read selected WebM files, save MP4 files, or create a TXT file on your Desktop when you choose New TXT File in Finder.";
+"NSDocumentsFolderUsageDescription" = "Read selected WebM files, save MP4 files, or create a TXT file in Documents when you choose New TXT File in Finder.";

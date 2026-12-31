@@ -50,6 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let queue = BatchQueue()
     private var window: NSWindow?
     private let name = tr("WebM 转 MP4")
+    private var pendingTextFiles = 0
 
     private func createMenu() {
         let bar = NSMenu()
@@ -89,6 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func show() {
         if window == nil {
+            NSApp.setActivationPolicy(.regular)
             let frame = NSRect(x: 0, y: 0, width: 630, height: 490)
             let w = NSWindow(contentRect: frame, styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
             w.title = name
@@ -106,30 +108,59 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func applicationWillFinishLaunching(_ notification: Notification) { createMenu() }
-    func applicationDidFinishLaunching(_ notification: Notification) { show() }
+
+    func applicationOpenUntitledFile(_ sender: NSApplication) -> Bool {
+        show()
+        return true
+    }
+
+    private func newTextFile(at target: URL, isItem: Bool) {
+        pendingTextFiles += 1
+        DispatchQueue.global(qos: .userInitiated).async { [self] in
+            let result = Result { try createTextFile(at: target, isItem: isItem) }
+            DispatchQueue.main.async { [self] in
+                switch result {
+                case .success(let url):
+                    NSWorkspace.shared.activateFileViewerSelecting([url])
+                case .failure(let error):
+                    let alert = NSAlert()
+                    alert.messageText = tr("无法新建 TXT 文件")
+                    alert.informativeText = error.localizedDescription
+                    alert.addButton(withTitle: tr("好"))
+                    NSApp.activate(ignoringOtherApps: true)
+                    alert.runModal()
+                }
+                pendingTextFiles -= 1
+                finishIfBackgroundOnly()
+            }
+        }
+    }
+
+    private func finishIfBackgroundOnly() {
+        // 仅为访达任务启动时自行退出，保留已打开的窗口和转码队列。
+        if window == nil && pendingTextFiles == 0 { NSApp.terminate(nil) }
+    }
 
     // 从桌面或程序坞图标拖入的文件由系统直接传给这里。
     func application(_ application: NSApplication, open urls: [URL]) {
-        show()
         var files: [URL] = []
         for url in urls {
             if url.isFileURL {
                 files.append(url)
                 continue
             }
-            // 只接受本机扩展的一次性任务，外部链接中的文件路径不会被直接使用。
-            guard url.scheme == "lmy-webm-to-mp4", url.host == "queue",
-                  let token = UUID(uuidString: url.lastPathComponent) else { continue }
-            let name = NSPasteboard.Name("com.lmy.WebMToMP4.job." + token.uuidString)
-            let job = NSPasteboard(name: name)
-            defer { job.releaseGlobally() }
-            guard let payload = job.propertyList(forType: NSPasteboard.PasteboardType("com.lmy.webmtomp4.job")) as? [String: Any],
-                  let issued = payload["issued"] as? Double, abs(issued - Date().timeIntervalSince1970) < 90,
-                  let paths = payload["paths"] as? [String], !paths.isEmpty,
-                  paths.allSatisfy({ $0.hasPrefix("/") && $0.lowercased().hasSuffix(".webm") }) else { continue }
-            files.append(contentsOf: paths.map { URL(fileURLWithPath: $0) })
+            guard let job = FinderJob.consume(url) else { continue }
+            switch job {
+            case .convert(let videos): files.append(contentsOf: videos)
+            case .newText(let target, let isItem): newTextFile(at: target, isItem: isItem)
+            }
         }
-        if !files.isEmpty { queue.add(files) }
+        if !files.isEmpty {
+            show()
+            queue.add(files)
+        } else if pendingTextFiles == 0 {
+            DispatchQueue.main.async { self.finishIfBackgroundOnly() }
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -161,5 +192,5 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate
-app.setActivationPolicy(.regular)
+app.setActivationPolicy(.accessory)
 app.run()

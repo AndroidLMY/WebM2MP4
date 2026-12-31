@@ -80,6 +80,7 @@
 				D10000000000000000000002,
 				D10000000000000000000003,
 				D10000000000000000000004,
+				D10000000000000000000006,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -106,6 +107,7 @@
 		D10000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Queue.swift; sourceTree = "<group>"; };
 		D10000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Converter.swift; sourceTree = "<group>"; };
 		D10000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WebMFinder.m; sourceTree = "<group>"; };
+		D10000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderJob.swift; sourceTree = "<group>"; };
 	};
 	rootObject = A10000000000000000000001;
 }

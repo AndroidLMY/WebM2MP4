@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="tab" x2="0.25" y2="1">
+      <stop stop-color="#76e7ff"/><stop offset="1" stop-color="#0088f5"/>
+    </linearGradient>
+    <linearGradient id="folder" x1=".32" y1="0" x2=".58" y2="1">
+      <stop stop-color="#4ccaff"/><stop offset=".45" stop-color="#1e91ff"/><stop offset="1" stop-color="#1553e0"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#a5f2ff"/><stop offset="1" stop-color="#2675ee"/>
+    </linearGradient>
+  </defs>
+  <path fill="#0d3680" opacity=".2" d="M4 25h56v26q0 7-7 7H11q-7 0-7-7Z"/>
+  <path fill="url(#tab)" stroke="#2588df" stroke-width="1"
+        d="M4 34V14q0-7 7-7h11c5 0 6 6 11 6h20q7 0 7 7v14Z"/>
+  <rect x="9" y="17" width="46" height="17" rx="4" fill="#e1f9ff"/>
+  <path fill="url(#folder)" stroke="url(#rim)" stroke-width="1.5"
+        d="M3 28q0-7 7-7h44q7 0 7 7l-1 21q0 7-7 7H11q-7 0-7-7Z"/>
+  <g transform="translate(32 38) rotate(-37) scale(.89)" fill="none" stroke-linecap="round" stroke-width="4.9">
+    <path stroke="#164ec2" opacity=".45" transform="translate(-.7 1)"
+          d="M-4-7h-6a7 7 0 0 0 0 14h6M4-7h6a7 7 0 0 1 0 14H4M-7 0H7"/>
+    <path stroke="#fff" d="M-4-7h-6a7 7 0 0 0 0 14h6M4-7h6a7 7 0 0 1 0 14H4M-7 0H7"/>
+  </g>
+</svg>

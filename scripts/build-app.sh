@@ -19,7 +19,7 @@ mkdir -p "$main"/{MacOS,Resources,Helpers} "$finder"/{MacOS,Resources}
 cp Config/App-Info.plist "$main/Info.plist"
 cp Config/Finder-Info.plist "$finder/Info.plist"
 cp -R Resources/App/{AppIcon.icns,*.lproj} "$main/Resources/"
-cp -R Resources/Finder/{MenuIcon.png,*.lproj} "$finder/Resources/"
+cp -R Resources/Finder/{MenuIcon.png,CopyPath.png,NewText.png,*.lproj} "$finder/Resources/"
 cp -R "$engine/Licenses" "$main/Resources/"
 cp LICENSE THIRD_PARTY.md Config/Dependencies.lock "$main/Resources/Licenses/"
 install -m 755 "$engine/bin/ffmpeg" "$engine/bin/ffprobe" "$main/Helpers/"

@@ -11,7 +11,10 @@ plutil -lint -s "$main/Info.plist" "$finder/Info.plist" "$main"/Resources/*.lpro
 for key in CFBundleVersion CFBundleShortVersionString LSMinimumSystemVersion; do
     [[ "$(plutil -extract "$key" raw "$main/Info.plist")" == "$(plutil -extract "$key" raw "$finder/Info.plist")" ]]
 done
-[[ -s "$finder/Resources/MenuIcon.png" && -s "$main/Resources/AppIcon.icns" && -s "$main/Resources/Licenses/THIRD_PARTY.md" ]]
+for icon in MenuIcon CopyPath NewText; do
+    [[ -s "$finder/Resources/$icon.png" ]]
+done
+[[ -s "$main/Resources/AppIcon.icns" && -s "$main/Resources/Licenses/THIRD_PARTY.md" ]]
 for tool in "$main/Helpers/ffmpeg" "$main/Helpers/ffprobe"; do
     [[ -x "$tool" && ! -L "$tool" ]]
     # Xcode 16 的 lipo 会把 -verify_arch 后的所有参数都解析成架构名。

@@ -40,7 +40,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.2.0</string>
+	<string>1.3.0</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -55,15 +55,15 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>6</string>
+	<string>7</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>读取你选择的 WebM，并在桌面保存转换后的 MP4。</string>
+	<string>读取你选择的 WebM、保存 MP4，或按你的右键操作在桌面新建 TXT 文件。</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>读取你选择的 WebM，并在指定位置保存转换后的 MP4。</string>
+	<string>读取你选择的 WebM、保存 MP4，或按你的右键操作在文稿中新建 TXT 文件。</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>读取你选择的 WebM，并在原文件旁保存转换后的 MP4。</string>
+	<string>读取你选择的 WebM、保存 MP4，或按你的右键操作在下载目录中新建 TXT 文件。</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSPrincipalClass</key>

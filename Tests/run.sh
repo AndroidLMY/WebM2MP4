@@ -26,8 +26,12 @@ cat > "$contents/Info.plist" <<'PLIST'
 </dict></plist>
 PLIST
 
+xcrun --sdk macosx clang -mmacosx-version-min=13.0 -fobjc-arc -fapplication-extension \
+    -framework AppKit -framework Foundation -framework FinderSync Tests/Finder.m -o "$temp/FinderTests"
+"$temp/FinderTests"
+
 xcrun --sdk macosx swiftc -swift-version 5 -module-cache-path "$PWD/.build/module-cache" -target "$(uname -m)-apple-macosx13.0" \
-    Sources/App/Converter.swift Tests/main.swift -o "$contents/MacOS/Tests"
+    Sources/App/Converter.swift Sources/App/FinderJob.swift Tests/main.swift -o "$contents/MacOS/Tests"
 PATH=/usr/bin:/bin "$contents/MacOS/Tests" "$temp/输入 文件"
 mv "$contents/Helpers" "$temp/隐藏的工具链接"
 "$contents/MacOS/Tests" "$temp/输入 文件" --missing-helpers

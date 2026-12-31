@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sheet" x1=".25" y1="0" x2=".68" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#f4faff"/><stop offset="1" stop-color="#b7d5ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="1" y1="0" x2=".25" y2="1">
+      <stop stop-color="#91dcff"/><stop offset="1" stop-color="#367df6"/>
+    </linearGradient>
+    <linearGradient id="add" x1=".25" y1="0" x2=".69" y2="1">
+      <stop stop-color="#48f1b3"/><stop offset=".5" stop-color="#09c782"/><stop offset="1" stop-color="#009e69"/>
+    </linearGradient>
+  </defs>
+  <path fill="#163a77" opacity=".23" d="M8 14h42v38q0 8-8 8H16q-8 0-8-8Z"/>
+  <path fill="url(#sheet)" stroke="#8aa8d0" stroke-width="1.5"
+        d="M8 13q0-8 8-8h15q3 0 5 2l12 12q2 2 2 5v26q0 8-8 8H16q-8 0-8-8Z"/>
+  <path fill="#618bd6" opacity=".25" d="M32 5.3v11q0 8 8 8h10v-2Z"/>
+  <path fill="url(#fold)" d="M32 5q2 0 4 2l12 12q2 2 2 3H38q-6 0-6-6Z"/>
+  <path fill="none" stroke="#306add" stroke-width="4" stroke-linecap="round" d="M17 20h7M17 29h22M17 38h10"/>
+  <circle cx="46" cy="46" r="15" fill="url(#add)" stroke="#d6fff3" stroke-width="1.5"/>
+  <path stroke="#fff" stroke-width="4.5" stroke-linecap="round" d="M46 38.5v15M38.5 46h15"/>
+</svg>
