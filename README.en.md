@@ -66,6 +66,12 @@ Compare the first field with the checksum for `WebM2MP4-1.3.0-macOS-arm64.zip` i
 
 ## Finder integration
 
+<p align="center">
+  <img src="docs/images/finder-menu-en.png" width="840" alt="With two WebM files selected, the Finder shortcut menu shows Convert to MP4, Copy Path and New TXT File, each with its own color icon.">
+  <br>
+  <sub>Right-click empty space in a Finder window to use Copy Path or New TXT File without selecting anything.</sub>
+</p>
+
 ### Enable the extension once
 
 Open the installed app once, then follow the path for your version of macOS. You can leave **Open at Login** unchanged. The extension may appear under its original name, **WebM 转 MP4**.
@@ -89,12 +95,6 @@ Open the installed app once, then follow the path for your version of macOS. You
 **New TXT File** creates an empty `Untitled.txt`. If the name is taken, the app tries `Untitled (2).txt`, `Untitled (3).txt` and so on, preserving existing files. Finder selects the new file. Press **Return** to rename it. You need write access to the destination folder.
 
 ### Convert one or more WebM files
-
-<p align="center">
-  <img src="docs/images/finder-menu-en.png" width="840" alt="Finder menu illustration showing two selected WebM files and the Convert to MP4 command">
-  <br>
-  <sub>This illustration highlights Convert to MP4. Menu order varies with macOS and other extensions.</sub>
-</p>
 
 1. In Finder, select a `.webm` file or hold ⌘ while clicking several WebM files.
 2. Right-click or Control-click a selected file. Choose **Convert to MP4** next to the app icon in the **top-level menu**. You can leave Quick Actions and Services closed.

@@ -66,6 +66,12 @@ shasum -a 256 "$HOME/Downloads/WebM2MP4-1.3.0-macOS-arm64.zip"
 
 ## 访达右键菜单
 
+<p align="center">
+  <img src="docs/images/finder-menu.png" width="840" alt="在访达中选中两个 WebM 文件，右键菜单显示「转成 MP4」「拷贝路径」「新建 TXT」及各自的彩色图标。">
+  <br>
+  <sub>右键点访达窗口的空白处，也能使用「拷贝路径」和「新建 TXT」。</sub>
+</p>
+
 ### 首次启用访达扩展
 
 从「应用程序」启动一次 **WebM 转 MP4** 后，按系统版本找到扩展开关。无需把应用加入「登录时打开」。
@@ -91,12 +97,6 @@ shasum -a 256 "$HOME/Downloads/WebM2MP4-1.3.0-macOS-arm64.zip"
 **新建 TXT** 会直接创建空白的 `未命名.txt` 并在访达中选中，按回车即可改名。已有同名文件时，会依次创建 `未命名 (2).txt`、`未命名 (3).txt`，保留原文件。目标文件夹需要有写入权限。
 
 ### 右键转换一个或多个文件
-
-<p align="center">
-  <img src="docs/images/finder-menu.png" width="840" alt="访达右键菜单示意图。选中两个 WebM 文件，直接点击带应用图标的“转成 MP4”">
-  <br>
-  <sub>此图只演示“转成 MP4”的位置。v1.3.0 的菜单里还会显示“拷贝路径”和“新建 TXT”。</sub>
-</p>
 
 1. 在访达中选中一个 `.webm` 文件，或按住 ⌘ 逐个点选多个 WebM。
 2. 在选中的文件上点右键，也可以按住 Control 点按。在**第一级菜单**直接点带应用图标的 **转成 MP4**，无需展开「快速操作」或「服务」。
