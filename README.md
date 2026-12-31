@@ -5,7 +5,7 @@
 <h1 align="center">WebM 转 MP4</h1>
 
 <p align="center">
-  在 Mac 上拖入一批 WebM，或在访达里右键转换。<br>
+  在访达选中一个或多个 WebM，右键点击 <strong>转成 MP4</strong>。<br>
   即使同一段录屏中途切换横竖屏，画面也能保持原来的比例。
 </p>
 
@@ -15,8 +15,83 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0"><strong>下载 v1.2.0 · Apple 芯片版</strong></a> · <a href="#安装">安装</a> · <a href="#访达右键转换">访达右键转换</a> · <a href="#横竖屏自适应">横竖屏自适应</a> · <a href="README.en.md">English</a>
+  <a href="https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0"><strong>下载 v1.2.0 · Apple 芯片版</strong></a> · <a href="#安装">安装与首次打开</a> · <a href="#访达右键转换">启用右键菜单</a> · <a href="#横竖屏自适应">横竖屏自适应</a> · <a href="README.en.md">English</a>
 </p>
+
+<p align="center">
+  <img src="docs/images/finder-menu.png" width="840" alt="访达右键菜单示意图。选中两个 WebM 文件，直接点击带应用图标的“转成 MP4”">
+  <br>
+  <sub>访达右键菜单示意图 · “转成 MP4”在第一级菜单，具体位置随系统和其他扩展而异。</sub>
+</p>
+
+## 主要功能
+
+- **右键或拖拽转换**　访达里选好文件就能开始，也可直接拖入窗口，随时查看进度、取消和重试。
+- **横竖屏自适应**　同一段录屏切换方向时，画面等比缩放、居中补边。也可以固定输出为横屏、竖屏或方形。
+- **离线处理，保留原件**　每个 WebM 单独转为一个 MP4，已有同名文件时自动编号。视频无需上传。
+
+## 安装
+
+### 下载并首次打开
+
+1. **确认机型。** 打开左上角的苹果菜单 →「关于本机」。v1.2.0 安装包适用于搭载 Apple 芯片的 Mac（M 系列），需要 macOS 13 或更高版本。Intel Mac 暂无预编译包。
+2. **[下载应用 ZIP](https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.2.0/WebM2MP4-1.2.0-macOS-arm64.zip)。** 在 [Releases 页面](https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0)手动下载时，展开 **Assets**，选择 `WebM2MP4-1.2.0-macOS-arm64.zip`（约 7.7 MB）。`Source code` 是源码。
+3. **安装。** 在访达的「下载」中双击 ZIP 解压。将解压出的 **WebM 转 MP4.app** 拖到访达侧边栏的「应用程序」。如果浏览器已经自动解压，直接移动应用即可。
+4. **打开一次。** 从「应用程序」双击 **WebM 转 MP4**。如果系统询问是否打开从互联网下载的应用，确认来源后点「打开」。看到「将 WebM 文件拖到这里」就安装好了。
+
+应用内置 FFmpeg 和 ffprobe，无需另装 Homebrew。转换在 Mac 上离线完成。接下来可以[启用右键转换](#访达右键转换)，也可以[直接拖入视频](#拖拽与批量队列)。
+
+### 首次打开时提示无法验证开发者怎么办
+
+v1.2.0 使用临时签名，尚未经过 Apple 公证。**仅当你确认下载来源可信且文件未被篡改时**，才考虑按以下步骤打开。若系统提示应用已损坏、会损害电脑或检测到恶意软件，请停止操作。
+
+1. 先从「应用程序」双击一次应用。如果提示无法验证开发者或 Apple 无法检查应用，点「完成」或「好」关闭提示。
+2. 打开苹果菜单 →「系统设置」→「隐私与安全性」，向下滚动到「安全性」。找到与 **WebM 转 MP4** 对应的提示，点 **仍要打开**。
+3. 按系统提示验证身份，再次确认「打开」。如果找不到按钮，可重新尝试打开应用后立即返回这里，或选择[从源码安装](#从源码安装)。详见 [Apple 的安全打开指南](https://support.apple.com/zh-cn/102445)。
+
+<details>
+<summary>可选 · 校验 v1.2.0 安装包</summary>
+
+保留下载的 ZIP，在「终端」执行以下命令。若文件名或位置有变化，请相应修改路径。
+
+```sh
+shasum -a 256 "$HOME/Downloads/WebM2MP4-1.2.0-macOS-arm64.zip"
+```
+
+结果开头应与下方的 SHA-256 一致。若不一致，请勿打开该文件。校验值仅用于核对下载内容是否与发布包一致。
+
+```text
+5654fbb09b80a93794625be2bf444d1f967c5a2803daea3132adf3ae60ccc095
+```
+
+</details>
+
+## 访达右键转换
+
+### 首次启用访达扩展
+
+从「应用程序」启动一次 **WebM 转 MP4** 后，按系统版本找到扩展开关。无需把应用加入「登录时打开」。
+
+| macOS 版本 | 在「系统设置」中的操作 |
+| --- | --- |
+| [Tahoe 26](https://support.apple.com/zh-cn/guide/mac-help/mtusr003/26/mac/26) / [Sequoia 15](https://support.apple.com/zh-cn/guide/mac-help/mtusr003/15.0/mac/15.0) | 「通用」→「登录项与扩展」→ 向下滚动到「扩展」→ 点「访达」右侧的 ⓘ → 开启 **WebM 转 MP4** →「完成」。如果按应用显示，点 **WebM 转 MP4** 旁的 ⓘ，勾选「访达」。 |
+| [Sonoma 14](https://support.apple.com/zh-cn/guide/mac-help/mchl8baf92fe/14.0/mac/14.0) / [Ventura 13](https://support.apple.com/zh-cn/guide/mac-help/mchl8baf92fe/13.0/mac/13.0) | 「隐私与安全性」→「扩展」→ **“访达”扩展**（Finder Extensions）→ 勾选 **WebM 转 MP4**。 |
+
+### 右键转换一个或多个文件
+
+1. 在访达中选中一个 `.webm` 文件，或按住 ⌘ 逐个点选多个 WebM。
+2. 在选中的文件上点右键，也可以按住 Control 点按。在**第一级菜单**直接点带应用图标的 **转成 MP4**，无需展开「快速操作」或「服务」。
+3. 应用会自动打开并依次转换。每个 WebM 单独生成一个 MP4。默认保存在各自的源文件旁，原文件会保留。若已有 `录屏.mp4`，新文件自动命名为 `录屏 (2).mp4`。
+
+要指定统一的画布或保存位置，请在队列空闲时先打开应用设置好，再回到访达右键转换。系统询问文件夹访问权限时，只需允许本次转换所需的文件夹。
+
+### 右键菜单里没有「转成 MP4」
+
+- **先用单个文件测试。** 直接右键点一个本地 `.webm` 文件。点空白处、右键文件夹，或混选 MP4 等其他格式时，菜单项会隐藏。
+- **检查扩展和应用位置。** 确认启用了「访达」扩展。如果「下载」和「应用程序」里各有一份，先退出应用，再从「应用程序」重新打开并检查扩展开关。
+- **重新打开访达窗口。** 如果仍未出现，可关闭再开启该扩展后重试。也可以改用拖拽，或安装[可选的快速操作](QuickAction/README.md)。后者显示在「快速操作」或「服务」子菜单。
+
+## 拖拽与批量队列
 
 <p align="center">
   <img src="docs/images/welcome.png" width="48%" alt="浅色模式下的拖拽窗口，可选择输出画布和保存位置">
@@ -24,52 +99,7 @@
   <img src="docs/images/queue.png" width="48%" alt="深色模式下的批量转换队列示例，包含已完成、转换中和等待中的文件">
 </p>
 
-## 主要功能
-
-- **拖入即转**　把一个或多个 WebM 拖到窗口、桌面应用图标或程序坞图标上，也可以按 ⌘O 多选文件。
-- **访达右键转换**　选中文件后直接点“转成 MP4”，无需先打开应用。支持一次选中多个 WebM。
-- **横竖屏自适应**　分别按每个视频的首帧确定画布，方向变化时等比缩放、居中补边。也可以统一输出为横屏、竖屏或方形。
-- **批量队列**　按顺序处理文件，随时追加任务、查看进度、取消或重试。单个文件失败后继续处理下一项。
-- **保留原文件**　默认把 MP4 保存到原文件旁边。已有 `录屏.mp4` 时，新文件自动命名为 `录屏 (2).mp4`。完成后可直接播放或在访达中定位。
-- **本机离线处理**　应用内置 FFmpeg 和 ffprobe，无需额外安装 Homebrew 或转码工具。视频在 Mac 上完成转换，无需上传。
-
-## 安装
-
-支持 macOS 13 及以上版本，已在 Apple 芯片 Mac 上验证。Intel 构建尚未经过实机测试。应用提供简体中文和英文界面。
-
-### 下载应用
-
-[下载 Apple 芯片版 ZIP](https://github.com/AndroidLMY/WebM2MP4/releases/download/v1.2.0/WebM2MP4-1.2.0-macOS-arm64.zip) · [版本说明、完整源码和校验文件](https://github.com/AndroidLMY/WebM2MP4/releases/tag/v1.2.0)
-
-解压后将“WebM 转 MP4.app”移入“应用程序”文件夹。预编译包仅适用于 Apple 芯片 Mac，使用临时签名，尚未经过 Apple 公证。如果 macOS 阻止打开下载的应用，可以按下方步骤在本机编译。
-
-### 从源码安装
-
-准备好 Xcode 开发环境，打开终端运行以下命令。
-
-```sh
-git clone https://github.com/AndroidLMY/WebM2MP4.git
-cd WebM2MP4
-make test
-make install
-open "$HOME/Applications/WebM 转 MP4.app"
-```
-
-首次构建需要联网下载[版本锁定的依赖](Config/Dependencies.lock)，脚本会校验 SHA-256 并在临时目录编译。之后可用 `OFFLINE=1 make test` 从缓存离线构建。安装时会把应用复制到 `~/Applications`，更新前请先退出旧版。
-
-也可以打开 [WebM2MP4.xcodeproj](WebM2MP4.xcodeproj)，选择 WebM2MP4 方案并按 ⌘B。生成的应用位于 `dist/WebM 转 MP4.app`。本地构建默认使用临时签名。
-
-### 第一次转换
-
-1. 保留“自动（首帧尺寸）”，或在添加文件前选择统一的输出画布和保存位置。
-2. 将 WebM 拖进窗口。松开后立即开始转换，队列运行时可以继续添加文件。
-3. 完成后点击播放按钮预览，或点击文件夹图标找到生成的 MP4。
-
-## 访达右键转换
-
-在“系统设置”中搜索“扩展”，找到访达扩展并启用 **WebM 转 MP4**。然后在访达中只选中 WebM 文件，右键菜单第一级就会出现带应用图标的 **转成 MP4**。菜单排序由 macOS 决定。
-
-如果没有看到菜单项，请确认已打开过应用，并且选区里没有文件夹或其他类型的文件。也可以安装[可选的访达快速操作](QuickAction/README.md)。
+将一个或多个 WebM 拖到窗口或程序坞中的应用图标，松开即开始转换。也可按 ⌘O 选择文件。队列运行时可以继续添加、取消或重试。单个文件失败后，应用会继续处理下一项。完成后点播放按钮预览，或点文件夹图标在访达中定位 MP4。
 
 ## 横竖屏自适应
 
@@ -96,6 +126,22 @@ open "$HOME/Applications/WebM 转 MP4.app"
 | 轨道 | 转换第一条视频轨和可用音轨，不保留字幕或透明通道 |
 
 转换会重新编码，输出大小随内容变化。应用不会删除原始 WebM。
+
+## 从源码安装
+
+准备好 Xcode 开发环境，打开终端运行以下命令。
+
+```sh
+git clone https://github.com/AndroidLMY/WebM2MP4.git
+cd WebM2MP4
+make test
+make install
+open "$HOME/Applications/WebM 转 MP4.app"
+```
+
+首次构建需要联网下载[版本锁定的依赖](Config/Dependencies.lock)，脚本会校验 SHA-256 并在临时目录编译。之后可用 `OFFLINE=1 make test` 从缓存离线构建。安装时会把应用复制到 `~/Applications`，更新前请先退出旧版。
+
+也可以打开 [WebM2MP4.xcodeproj](WebM2MP4.xcodeproj)，选择 WebM2MP4 方案并按 ⌘B。生成的应用位于 `dist/WebM 转 MP4.app`。本地构建默认使用临时签名。
 
 ## 开发与反馈
 
